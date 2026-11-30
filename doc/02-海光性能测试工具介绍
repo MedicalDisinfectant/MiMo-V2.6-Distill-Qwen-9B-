@@ -1,1 +1,53 @@
+海光DCU（DTK）性能测试工具
+底层兼容ROCm工具链，对标NVIDIA：nvidia-smi/ncu/nsys
+
+一、设备监控基础工具（日常看显卡，显存，温度）
+1.hy-smi
+对标nvidia-smi，DTK自带
+bash：
+hy-smi    # 全局设备状态，显存占用，利用率，温度，功耗
+hy-smi -q -d memory,utilization  # 精细化查询显存/利用率
+hy-smi topo # 多卡拓扑、PCIe链路
+hy-smi -i 0 # 指定单卡查看
+
+用途：SGlang跑推理时候，实时查看状态
+
+2.rocm-smi
+原生ROCm工具，DTK环境也自带，和hy-smi能力接近，部分集群只能用这个
+bash：
+rocm-smi --showuse --showmeminfo all
+
+二、Kernel Profiling算子级性能剖析（如：RMSNorm、GEMM、Attention）
+1.rocprof（rocprofv3，算子profiler，对标ncu
+采集HIP kernel耗时，寄存器，SharedMem、硬件计数器，访存带宽，定位慢算子
+bash：
+# 采集trace（SGLang服务）
+rocprofv3 --runtime-trace --python -m sglang.launch_server XXX 
+# 输出CSV，可导入perfetto网页看时间线
+看：每个HIP Kernel执行时长，重复调用次数、L2命中率，occupancy
+痛点：SGLang自定义HIP/Triton算子、SenseNova-Loop自定义norm、attention算子优先用这个抓热点
+
+2.rocprof-systems(原Omnitrace,系统全链路trace，对标nsys）
+CPU+HIP混合追踪，捕获：python调用栈、hip api,memcpy,kernel,CPU侧开销。
+适合排查：TTFT高是CPU预处理慢，还是kernel调度、PCIe拷贝瓶颈
+输出trace文件，在https://ui.perfetto.dev/ 可视化时间线。
+
+bash:rocprof-sys --python -m sglang.launch_server
+
+rocprofv3=看单个算子内部硬件指标（算子优化首选）
+rocprof-sys=看端到端全链路时序（推理，TTFT/TPOT链路分析首选）
+
+三、通信性能测试（多卡TP/DP，RCCL，对标NCCL-test）
+RCCL：海光DCU集合通信库（等价NCCL）
+rccl-tests：官方集合通信压测脚本，测试allreduce/allgather带宽，延迟
+bash：
+# 2卡allreduce测试
+./rccl-tests/build/allreduce_perf -g 2
+
+场景：SGLang TP多卡分布式推理，判断跨卡通信是不是瓶颈，RDMA是否生效
+
+四、基础算力/带宽Bench工具
+1.hip-bench:HIP 自带基础算子bench，GEMM，memcpy，向量运算。测单卡理论访存带宽、GEMM TFLOPS基线
+2.bandwidthTest:HIP样本，PCIe单向/双向带宽测试，判断PCIe链路是否跑满。
+
 
