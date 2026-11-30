@@ -1,0 +1,19 @@
+==== smoke 2026-11-25T15:16:34+08:00 ====
+== /health
+HTTP 200
+== /v1/models
+{"object":"list","data":[{"id":"mimo-v2.6-9b","object":"model","created":1795590995,"owned_by":"sglang","root":"mimo-v2.6-9b","parent":null,"max_model_len":20480}]}
+== 单轮问答
+{"id":"0a8ada7d8410432b8792febe388e42aa","object":"chat.completion","created":1795590997,"model":"mimo-v2.6-9b","choices":[{"index":0,"message":{"role":"assistant","content":"<think>The user asks for a one-sentence introduction to domestic heterogeneous accelerators. This is a factual/technical question. I should provide a concise, accurate description.\n\n国产异构加速器 refers to China's domestic heterogeneous accelerators — accelerators that combine different types of compute (CPU, GPU, NPU, etc.) working together. Let me give a clear one-sentence answer.\n\nI should be careful about accuracy. Let me write a concise sentence.</think>国产异构加速器是指将CPU、GPU、NPU等不同架构的加速单元协同工作的国产加速产品，用于提升AI训练与推理等计算密集型任务的性能。","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":248046}],"usage":{"prompt_tokens":14,"total_tokens":142,"completion_tokens":128,"prompt_tokens_details":null,"reasoning_tokens":0},"metadata":{"weight_version":"default"}}
+== 多轮问答
+{"id":"b3a23d673638437badee22c8ed8c69d3","object":"chat.completion","created":1795590998,"model":"mimo-v2.6-9b","choices":[{"index":0,"message":{"role":"assistant","content":"<think></think>你叫小海。","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":248046}],"usage":{"prompt_tokens":30,"total_tokens":38,"completion_tokens":8,"prompt_tokens_details":null,"reasoning_tokens":0},"metadata":{"weight_version":"default"}}
+== 流式问答
+
+data: {"id":"99e0a5b4ac9c486f8e6c5d4034c5e9db","object":"chat.completion.chunk","created":1795591000,"model":"mimo-v2.6-9b","choices":[{"index":0,"delta":{"role":null,"content":"的性能","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":null,"matched_stop":null}],"usage":null}
+
+data: {"id":"99e0a5b4ac9c486f8e6c5d4034c5e9db","object":"chat.completion.chunk","created":1795591000,"model":"mimo-v2.6-9b","choices":[{"index":0,"delta":{"role":null,"content":"。","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":null,"matched_stop":null}],"usage":null}
+
+data: {"id":"99e0a5b4ac9c486f8e6c5d4034c5e9db","object":"chat.completion.chunk","created":1795591000,"model":"mimo-v2.6-9b","choices":[{"index":0,"delta":{"role":null,"content":null,"reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":248046}],"usage":null}
+
+data: [DONE]
+[smoke] PASS

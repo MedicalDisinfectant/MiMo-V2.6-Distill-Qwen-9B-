@@ -1,0 +1,83 @@
+{
+  "MODEL_ID": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+  "CARD": "BW1000",
+  "FRAMEWORK": "sglang",
+  "PRECISION": "bf16",
+  "verification_mode": "nvidia_public_reference_1319_each",
+  "official_competition_baseline": false,
+  "official_verification_passed": null,
+  "passed": null,
+  "completed": true,
+  "reference_comparison_only": true,
+  "reference_file": "baselines/XiaomiMiMo__MiMo-V2.6-Distill-Qwen-9B.public_reference.json",
+  "baseline_file": "baselines/XiaomiMiMo__MiMo-V2.6-Distill-Qwen-9B.public_reference.json",
+  "baseline_sha256": "1aea6ce2032e2cebc85730e50703c901640b44f1e6083ad31a640977d65a543f",
+  "reference_accuracy_available": {
+    "gsm8k": true,
+    "mmlu": false
+  },
+  "reference_same_subset_verified_for_all": false,
+  "run_dir": "verify_runs/nvidia_reference/20261125T073009Z_59650",
+  "detail": {
+    "gsm8k": {
+      "n": 1319,
+      "correct": 1222,
+      "accuracy_percent": 92.64594389689158,
+      "status_counts": {
+        "parsed": 1286,
+        "truncated": 30,
+        "unparsed": 3
+      },
+      "api_errors": 0,
+      "answers_jsonl": "verify_runs/nvidia_reference/20261125T073009Z_59650/gsm8k/answers.jsonl",
+      "subset": "data/gsm8k_1319.jsonl",
+      "subset_sha256": "bc9343d9ce2c1060cfd7022841cea650c2b1e2fc43f9ffda556343348478f8ab",
+      "generation": {
+        "temperature": 0,
+        "top_p": null,
+        "top_k": null,
+        "max_tokens": 16384,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          }
+        }
+      },
+      "reference_comparison": {
+        "nvidia_reference_accuracy_percent": 92.27,
+        "gap_pp": 0.3759,
+        "within_2pp_reference": true,
+        "same_subset_sha256_verified": false,
+        "comparison_status": "exploratory_different_or_unknown_reference_subset"
+      }
+    },
+    "mmlu": {
+      "n": 1319,
+      "correct": 1062,
+      "accuracy_percent": 80.51554207733132,
+      "status_counts": {
+        "parsed": 1276,
+        "truncated": 35,
+        "unparsed": 8
+      },
+      "api_errors": 0,
+      "answers_jsonl": "verify_runs/nvidia_reference/20261125T073009Z_59650/mmlu/answers.jsonl",
+      "subset": "data/mmlu_1319.jsonl",
+      "subset_sha256": "3518fb096b6f9c985df19d6217006963520ec4ed8be5de7c32984c2424546617",
+      "generation": {
+        "temperature": 0,
+        "top_p": null,
+        "top_k": null,
+        "max_tokens": 4096,
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          }
+        }
+      },
+      "reference_comparison": null
+    }
+  },
+  "evaluated_utc": "2026-11-25T09:13:43.442876+00:00",
+  "warning": "NVIDIA/B300 third-party public reference comparison only; not an organizer-issued official baseline or an official PASS. Different subset, prompts or generation settings may not be directly comparable."
+}
