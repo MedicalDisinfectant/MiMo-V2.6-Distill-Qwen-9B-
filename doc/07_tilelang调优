@@ -1,0 +1,10 @@
+Tile替换triton Attention Kernel调优方法论
+核心第一性：Triton是隐式tiling + 自动sharedmem，TileLang是显式分块+手动控制流水线/寄存器/MFMA
+
+方法论：
+一、先做基线与瓶颈诊断（第一步，不要上来写TileLang）
+1.先把Triton版本的profiling数据抓出来（rocprofv3)
+要拿到这几个指标，确定瓶颈类型：
+1.访存bound/compute bound？
+看：L2命中率，VGPR占用、occupancy、DRAM带宽利用率、LDS（shared memory）吞吐
+gfx942硬件上限：MFMA矩阵乘算力、HBM带宽是核心天花板
